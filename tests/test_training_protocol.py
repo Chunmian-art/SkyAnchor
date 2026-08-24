@@ -1,8 +1,8 @@
 import json
 
 import pytest
-import torch
-from safetensors.torch import save_file
+torch = pytest.importorskip("torch")
+save_file = pytest.importorskip("safetensors.torch").save_file
 
 from skyanchor.checkpoint_contract import canonical_sha256
 from skyanchor.training_protocol import (TrainingProtocolError,
