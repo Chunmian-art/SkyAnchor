@@ -3,9 +3,9 @@ import hashlib
 import json
 from pathlib import Path
 
-import numpy as np
 import pytest
-from safetensors.numpy import save_file
+np = pytest.importorskip("numpy")
+save_file = pytest.importorskip("safetensors.numpy").save_file
 
 from skyanchor.checkpoint_contract import inspect_parameter_contract
 from skyanchor.eval import dronevideo_protocol as protocol_module
