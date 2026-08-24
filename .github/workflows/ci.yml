@@ -1,0 +1,31 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python sources
+        run: python -m compileall -q skyanchor sam2 eval tools run_streaming.py merge_checkpoint.py
+      - name: Install lightweight test runner
+        run: python -m pip install pytest
+      - name: Run protocol integrity tests
+        run: python -m pytest -q
+      - name: Check public branding
+        run: |
+          legacy_brand='uni''pixel'
+          if git grep -in "$legacy_brand" -- ':!README.md' ':!THIRD_PARTY_NOTICES.md'; then
+            echo 'Upstream brand references are allowed only in acknowledgements and legal notices.'
+            exit 1
+          fi
+          if sed '/^## Acknowledgements$/,$d' README.md | grep -in "$legacy_brand"; then
+            echo 'README mentions must stay inside the Acknowledgements section.'
+            exit 1
+          fi

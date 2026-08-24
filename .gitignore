@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Environments and local configuration
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+._*
+
+# Data, checkpoints, runs, and generated media
+data/
+model_zoo/
+checkpoints/
+work_dirs/
+outputs/
+output/
+logs/
+logfile/
+wandb/
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.pkl
+*.npy
+*.npz
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.gif
+
+# Native build products
+*.so
+*.o
+*.cu.o
+
+# Archives
+*.tar
+*.tar.gz
+*.zip
